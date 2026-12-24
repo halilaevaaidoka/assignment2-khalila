@@ -1,0 +1,369 @@
+{
+  "info": {
+    "name": "Assignment 2 - Courses API (Variant 6)",
+    "description": "Run in order. GET all sets sampleCourseId; POST creates a temporary course and saves courseId for PUT, PATCH and DELETE. Every request checks X-Request-Id. Start the Assignment 2 server only.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "sampleCourseId",
+      "value": "a137c5b1-12ab-4e21-8c11-123456789001"
+    },
+    {
+      "key": "courseId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "01 API info",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"X-Request-Id exists\", () => pm.expect(pm.response.headers.get(\"X-Request-Id\")).to.match(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 Get all courses",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/courses"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"X-Request-Id exists\", () => pm.expect(pm.response.headers.get(\"X-Request-Id\")).to.match(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i));",
+              "const body = pm.response.json();",
+              "pm.test(\"List and count\", () => { pm.expect(body.data).to.be.an(\"array\"); pm.expect(body.count).to.eql(body.data.length); pm.expect(body.count).to.be.at.least(5); });",
+              "if (body.data && body.data.length) pm.collectionVariables.set(\"sampleCourseId\", body.data[0].id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 Get one course",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/courses/{{sampleCourseId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"X-Request-Id exists\", () => pm.expect(pm.response.headers.get(\"X-Request-Id\")).to.match(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i));",
+              "pm.test(\"Correct course\", () => pm.expect(pm.response.json().data.id).to.eql(pm.collectionVariables.get(\"sampleCourseId\")));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 Create course",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/courses",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Postman Express Test\",\n  \"instructor\": \"Aida Khalila\",\n  \"level\": \"beginner\",\n  \"credits\": 3\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 201\", () => pm.response.to.have.status(201));",
+              "pm.test(\"X-Request-Id exists\", () => pm.expect(pm.response.headers.get(\"X-Request-Id\")).to.match(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i));",
+              "const course = pm.response.json().data;",
+              "if (course && course.id) pm.collectionVariables.set(\"courseId\", course.id);",
+              "pm.test(\"Created course and Location\", () => { pm.expect(course.id).to.be.a(\"string\"); pm.expect(pm.response.headers.get(\"Location\")).to.include(\"/api/courses/\" + course.id); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 Replace course",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/courses/{{courseId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Express Updated\",\n  \"instructor\": \"Aida Khalila\",\n  \"level\": \"intermediate\",\n  \"credits\": 4\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"X-Request-Id exists\", () => pm.expect(pm.response.headers.get(\"X-Request-Id\")).to.match(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i));",
+              "pm.test(\"Replaced course\", () => pm.expect(pm.response.json().data.title).to.eql(\"Express Updated\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "06 Update course",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/courses/{{courseId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"credits\": 5\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"X-Request-Id exists\", () => pm.expect(pm.response.headers.get(\"X-Request-Id\")).to.match(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i));",
+              "pm.test(\"Updated credits\", () => pm.expect(pm.response.json().data.credits).to.eql(5));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "07 Delete course",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/api/courses/{{courseId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 204\", () => pm.response.to.have.status(204));",
+              "pm.test(\"X-Request-Id exists\", () => pm.expect(pm.response.headers.get(\"X-Request-Id\")).to.match(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i));",
+              "pm.test(\"Empty body\", () => pm.expect(pm.response.text()).to.eql(\"\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "08 Filter courses",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/courses?level=BEGINNER"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"X-Request-Id exists\", () => pm.expect(pm.response.headers.get(\"X-Request-Id\")).to.match(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i));",
+              "pm.test(\"Only beginner courses\", () => { const body = pm.response.json(); pm.expect(body.count).to.eql(body.data.length); pm.expect(body.data.length).to.be.above(0); pm.expect(body.data.every(c => c.level.toLowerCase() === \"beginner\")).to.eql(true); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "09 Invalid JSON",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/courses",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"title\":",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 400\", () => pm.response.to.have.status(400));",
+              "pm.test(\"X-Request-Id exists\", () => pm.expect(pm.response.headers.get(\"X-Request-Id\")).to.match(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i));",
+              "pm.test(\"Invalid JSON error\", () => pm.expect(pm.response.json().error.message).to.eql(\"Invalid JSON in request body\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "10 Validation error",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/courses",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"\",\n  \"instructor\": \"\",\n  \"level\": \"wrong\",\n  \"credits\": 0\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 400\", () => pm.response.to.have.status(400));",
+              "pm.test(\"X-Request-Id exists\", () => pm.expect(pm.response.headers.get(\"X-Request-Id\")).to.match(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i));",
+              "pm.test(\"Validation details\", () => { const e = pm.response.json().error; pm.expect(e.details).to.be.an(\"array\").that.is.not.empty; });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "11 Record not found",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/courses/999"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 404\", () => pm.response.to.have.status(404));",
+              "pm.test(\"X-Request-Id exists\", () => pm.expect(pm.response.headers.get(\"X-Request-Id\")).to.match(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i));",
+              "pm.test(\"JSON error\", () => pm.expect(pm.response.json().error.status).to.eql(404));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "12 Unsupported method",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/api/courses"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 405\", () => pm.response.to.have.status(405));",
+              "pm.test(\"X-Request-Id exists\", () => pm.expect(pm.response.headers.get(\"X-Request-Id\")).to.match(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i));",
+              "pm.test(\"Allow header\", () => { const allow = pm.response.headers.get(\"Allow\"); pm.expect(allow).to.include(\"GET\"); pm.expect(allow).to.include(\"POST\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "13 Unknown path",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/unknown-path"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 404\", () => pm.response.to.have.status(404));",
+              "pm.test(\"X-Request-Id exists\", () => pm.expect(pm.response.headers.get(\"X-Request-Id\")).to.match(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i));",
+              "pm.test(\"JSON error\", () => pm.expect(pm.response.json().error.status).to.eql(404));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
