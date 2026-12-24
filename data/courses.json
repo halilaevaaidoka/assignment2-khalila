@@ -1,0 +1,65 @@
+[
+  {
+    "id": "a137c5b1-12ab-4e21-8c11-123456789001",
+    "title": "Web Technologies",
+    "instructor": "Abzal Gabdullin",
+    "level": "intermediate",
+    "credits": 5,
+    "createdAt": "2026-12-14T08:00:00.000Z",
+    "updatedAt": "2026-12-14T08:00:00.000Z"
+  },
+  {
+    "id": "a137c5b1-12ab-4e21-8c11-123456789002",
+    "title": "Python Basics",
+    "instructor": "John Smith",
+    "level": "beginner",
+    "credits": 3,
+    "createdAt": "2026-12-14T08:00:00.000Z",
+    "updatedAt": "2026-12-14T08:00:00.000Z"
+  },
+  {
+    "id": "a137c5b1-12ab-4e21-8c11-123456789003",
+    "title": "Advanced Databases",
+    "instructor": "Anna Brown",
+    "level": "advanced",
+    "credits": 5,
+    "createdAt": "2026-12-14T08:00:00.000Z",
+    "updatedAt": "2026-12-14T08:00:00.000Z"
+  },
+  {
+    "id": "a137c5b1-12ab-4e21-8c11-123456789004",
+    "title": "Mobile Development",
+    "instructor": "David Lee",
+    "level": "intermediate",
+    "credits": 5,
+    "createdAt": "2026-12-14T08:00:00.000Z",
+    "updatedAt": "2026-12-14T08:00:00.000Z"
+  },
+  {
+    "id": "a137c5b1-12ab-4e21-8c11-123456789005",
+    "title": "Introduction to Java",
+    "instructor": "Emma Wilson",
+    "level": "beginner",
+    "credits": 4,
+    "createdAt": "2026-12-14T08:00:00.000Z",
+    "updatedAt": "2026-12-14T08:00:00.000Z"
+  },
+  {
+    "id": "b23e8c25-7964-4296-9709-832c21529eb6",
+    "title": "JavaScript Basics",
+    "instructor": "Alex Smith",
+    "level": "beginner",
+    "credits": 4,
+    "createdAt": "2026-12-15T16:58:27.980Z",
+    "updatedAt": "2026-12-15T16:58:27.980Z"
+  },
+  {
+    "id": "18922741-3722-43ce-8436-bbd677fa8802",
+    "title": "Advanced JavaScript",
+    "instructor": "Alex Smith",
+    "level": "advanced",
+    "credits": 6,
+    "createdAt": "2026-12-22T08:31:42.249Z",
+    "updatedAt": "2026-12-22T08:31:53.049Z"
+  }
+]

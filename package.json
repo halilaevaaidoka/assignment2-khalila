@@ -1,0 +1,18 @@
+{
+  "dependencies": {
+    "express": "^5.3.0"
+  },
+  "name": "assignment2-khalila",
+  "version": "1.0.0",
+  "description": "",
+  "main": "src/server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "keywords": [],
+  "author": "Aida Khalila",
+  "license": "ISC",
+  "type": "commonjs"
+}
